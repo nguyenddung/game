@@ -1,0 +1,426 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ngự Thiện - Trải Nghiệm Ẩm Thực Cổ Điển</title>
+    <!-- Tải Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Tải thư viện Icon Lucide -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Inter:wght@300;400;600&display=swap" rel="stylesheet">
+    <style>
+        /* Tùy chỉnh màu sắc theo phong cách Cổ điển: Nâu Gỗ Sẫm, Vàng Đồng, Nâu Cacao */
+        :root {
+            --color-dark-brown: #3E2723; /* Nâu Gỗ Sẫm - Background chính */
+            --color-accent-gold: #FFD700; /* Vàng Đồng - Accent */
+            --color-card-dark: #5C4033; /* Nâu Cacao - Card/Section background */
+        }
+
+        .dark-brown-bg { background-color: var(--color-dark-brown); }
+        .card-dark-bg { background-color: var(--color-card-dark); }
+        .gold-accent-text { color: var(--color-accent-gold); }
+        .gold-accent-border { border-color: var(--color-accent-gold); }
+        .font-royal { font-family: 'Playfair Display', serif; }
+        .font-body { font-family: 'Inter', sans-serif; }
+
+        /* Hiệu ứng viền vàng cổ điển */
+        .classic-border {
+            border: 2px solid var(--color-accent-gold);
+            box-shadow: 0 0 10px rgba(255, 215, 0, 0.5);
+            border-radius: 8px;
+        }
+        
+        /* Hiệu ứng chatbot - Ngự quan lễ tân */
+        #chatbot-button {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            z-index: 50;
+        }
+        #chatbot-window {
+            position: fixed;
+            bottom: 80px;
+            right: 20px;
+            width: 90vw;
+            max-width: 380px;
+            height: 500px;
+            z-index: 50;
+            display: none;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.5);
+        }
+    </style>
+</head>
+<body class="dark-brown-bg text-stone-200 font-body">
+
+    <!-- Thanh Menu (Header) -->
+    <header class="dark-brown-bg sticky top-0 z-40 shadow-xl classic-border">
+        <div class="container mx-auto flex justify-between items-center p-4">
+            <!-- Logo/Tên Nhà Hàng -->
+            <a href="#" class="text-3xl font-royal gold-accent-text tracking-widest">NGỰ THIỆN</a>
+
+            <!-- Menu Desktop -->
+            <nav class="hidden md:flex space-x-6 text-lg">
+                <a href="#dat-ban" class="gold-accent-text hover:text-white transition duration-300">Đặt Bàn</a>
+                <a href="#trai-nghiem" class="gold-accent-text hover:text-white transition duration-300">Trải Nghiệm Cung Đình</a>
+                <a href="#am-thuc" class="gold-accent-text hover:text-white transition duration-300">Ẩm Thực & Văn Hóa</a>
+                <a href="#doi-tac" class="gold-accent-text hover:text-white transition duration-300">Đối Tác</a>
+                <a href="#thanh-toan" class="gold-accent-text hover:text-white transition duration-300">Thanh Toán</a>
+            </nav>
+
+            <!-- Menu Mobile Button -->
+            <button id="mobile-menu-button" class="md:hidden gold-accent-text p-2 rounded-lg focus:outline-none">
+                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="18" x2="21" y2="18"></line></svg>
+            </button>
+        </div>
+
+        <!-- Menu Mobile Dropdown -->
+        <nav id="mobile-menu" class="hidden md:hidden card-dark-bg p-4 text-center">
+            <a href="#dat-ban" class="block py-2 gold-accent-text border-b gold-accent-border hover:bg-stone-700">Đặt Bàn</a>
+            <a href="#trai-nghiem" class="block py-2 gold-accent-text border-b gold-accent-border hover:bg-stone-700">Trải Nghiệm Cung Đình</a>
+            <a href="#am-thuc" class="block py-2 gold-accent-text border-b gold-accent-border hover:bg-stone-700">Ẩm Thực & Văn Hóa</a>
+            <a href="#doi-tac" class="block py-2 gold-accent-text border-b gold-accent-border hover:bg-stone-700">Đối Tác</a>
+            <a href="#thanh-toan" class="block py-2 gold-accent-text hover:bg-stone-700">Thanh Toán</a>
+        </nav>
+    </header>
+
+    <main>
+        <!-- 1. Hero Section -->
+        <section class="relative h-[60vh] md:h-[80vh] flex items-center justify-center p-4" style="background-image: url('https://placehold.co/1920x800/3E2723/FFD700?text=Nguy+Thien+Imperial+Cuisine+Am+Thuc+Cung+Dinh'); background-size: cover; background-position: center;">
+            <div class="absolute inset-0 bg-black opacity-50"></div>
+            <div class="relative text-center classic-border p-6 md:p-10 card-dark-bg bg-opacity-80 rounded-xl">
+                <h1 class="text-5xl md:text-7xl font-royal gold-accent-text mb-4">NGỰ THIỆN</h1>
+                <p class="text-xl md:text-2xl text-stone-200 font-body italic">Nơi tinh hoa ẩm thực Cung Đình được tái hiện</p>
+                <a href="#dat-ban" class="mt-6 inline-block bg-yellow-600 text-dark-brown-bg font-bold py-3 px-8 rounded-full classic-border hover:bg-yellow-400 transition duration-300 text-lg">ĐẶT BÀN NGAY</a>
+            </div>
+        </section>
+
+        <!-- 2. Đặt Bàn (Reservation) -->
+        <section id="dat-ban" class="container mx-auto py-16 px-4">
+            <h2 class="text-4xl font-royal gold-accent-text text-center mb-10 border-b pb-4 gold-accent-border">ĐẶT BÀN TRẢI NGHIỆM</h2>
+            <div class="max-w-4xl mx-auto card-dark-bg p-6 md:p-10 classic-border rounded-xl">
+                <form id="reservation-form" class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <!-- Số lượng khách & Khung giờ -->
+                    <div>
+                        <label for="guest-count" class="block text-stone-200 mb-2">Số lượng khách:</label>
+                        <input type="number" id="guest-count" name="guest-count" min="1" required class="w-full p-3 rounded-lg dark-brown-bg border gold-accent-border text-gold-accent-text focus:ring-yellow-400 focus:border-yellow-400">
+                    </div>
+                    <div>
+                        <label for="time-slot" class="block text-stone-200 mb-2">Khung giờ:</label>
+                        <input type="datetime-local" id="time-slot" name="time-slot" required class="w-full p-3 rounded-lg dark-brown-bg border gold-accent-border text-gold-accent-text focus:ring-yellow-400 focus:border-yellow-400">
+                    </div>
+
+                    <!-- Trải nghiệm tùy chọn (Đã cập nhật theo Set Menu mới) -->
+                    <div class="md:col-span-2">
+                        <label for="experience" class="block text-stone-200 mb-2">Tùy chọn Trải nghiệm:</label>
+                        <select id="experience" name="experience" required class="w-full p-3 rounded-lg dark-brown-bg border gold-accent-border text-gold-accent-text focus:ring-yellow-400 focus:border-yellow-400">
+                            <option value="ngu-thien" class="text-dark-brown-bg">Set Menu Ngự Thiện (8-10 món) | 799.000 - 999.000VND/người</option>
+                            <option value="yen-tiec" class="text-dark-brown-bg">Set Menu Yến Tiệc (10-15 món cao cấp) | 1.500.000 - 2.000.000VND/người</option>
+                            <option value="dai-ngu-thien" class="text-dark-brown-bg">Sự kiện Đại Ngự Thiện (Tháng 1 lần) | Giá > 2.000.000VND/người</option>
+                            <option value="thue-tron" class="text-dark-brown-bg">Thuê Trọn Nhà Hàng (34.000.000 - 40.000.000VND/buổi)</option>
+                        </select>
+                    </div>
+
+                    <!-- Dị ứng/Kiêng cữ -->
+                    <div class="md:col-span-2">
+                        <label for="dietary" class="block text-stone-200 mb-2">Thực phẩm không ăn được/bị dị ứng (Xin ghi rõ):</label>
+                        <textarea id="dietary" name="dietary" rows="3" placeholder="Ví dụ: Dị ứng hải sản, kiêng thịt bò..." class="w-full p-3 rounded-lg dark-brown-bg border gold-accent-border text-gold-accent-text focus:ring-yellow-400 focus:border-yellow-400"></textarea>
+                    </div>
+
+                    <div class="md:col-span-2 text-center">
+                        <button type="submit" class="w-full bg-yellow-600 text-dark-brown-bg font-bold py-3 px-8 rounded-lg classic-border hover:bg-yellow-400 transition duration-300 text-lg">TIẾN HÀNH ĐẶT BÀN</button>
+                    </div>
+
+                    <!-- Thông báo đặt cọc bắt buộc -->
+                    <div class="md:col-span-2 mt-4 p-3 border gold-accent-border bg-yellow-900 bg-opacity-30 rounded-lg">
+                        <p class="text-sm text-yellow-300 font-semibold text-center">Lưu ý: Ngự Thiện yêu cầu đặt cọc không hoàn lại 30-50% tổng giá trị dịch vụ để xác nhận đặt bàn.</p>
+                    </div>
+                </form>
+            </div>
+        </section>
+
+        <!-- 3. Trải Nghiệm Cung Đình (Imperial Experience) -->
+        <section id="trai-nghiem" class="container mx-auto py-16 px-4">
+            <h2 class="text-4xl font-royal gold-accent-text text-center mb-10 border-b pb-4 gold-accent-border">TRẢI NGHIỆM CUNG ĐÌNH</h2>
+            
+            <!-- Giới thiệu concept -->
+            <div class="max-w-5xl mx-auto mb-12 text-center">
+                <p class="text-lg text-stone-300 mb-6">Nhà hàng Ngự Thiện không chỉ là nơi thưởng thức ẩm thực, mà còn là hành trình quay ngược thời gian, tái hiện không gian và nghi thức ẩm thực của Hoàng gia Triều Nguyễn. Đặc biệt, Sự kiện Đại Ngự Thiện hằng tháng mang đến trải nghiệm nghệ thuật và ẩm thực đỉnh cao.</p>
+                <img src="https://placehold.co/1200x500/5C4033/FFD700?text=Khach+Mac+Co+Phuc+%26+Trinh+Dien+Mon+An" alt="Hình ảnh khách mặc cổ phục và trình diễn món ăn" class="classic-border rounded-xl mx-auto">
+            </div>
+
+            <!-- Mini Video: Ngự Thiện Experience -->
+            <div class="max-w-4xl mx-auto text-center card-dark-bg p-6 classic-border rounded-xl">
+                <h3 class="text-3xl font-royal gold-accent-text mb-4">MINI VIDEO: NGỰ THIỆN EXPERIENCE</h3>
+                <p class="text-stone-300 mb-4">Xem kịch bản đóng kịch tương tác độc đáo giữa "Ngự quan" (nhân viên) và "Thượng khách" (quý khách) trong nghi thức dâng món ăn Hoàng gia.</p>
+                <!-- Placeholder Video -->
+                <div class="aspect-video bg-stone-900 classic-border rounded-lg flex items-center justify-center">
+                    <span class="text-xl gold-accent-text">[Video Giới Thiệu Ngự Thiện Experience - Placeholder]</span>
+                </div>
+                <div class="mt-4">
+                     <a href="#" class="inline-flex items-center text-stone-200 hover:gold-accent-text hover:underline">
+                        <i data-lucide="play-circle" class="w-5 h-5 mr-2 gold-accent-text"></i>
+                        Xem toàn bộ kịch bản
+                    </a>
+                </div>
+            </div>
+        </section>
+        
+        <!-- 4. Ẩm Thực & Văn Hóa (Cuisine & Culture) -->
+        <section id="am-thuc" class="dark-brown-bg py-16 px-4">
+            <div class="container mx-auto">
+                <h2 class="text-4xl font-royal gold-accent-text text-center mb-10 border-b pb-4 gold-accent-border">ẨM THỰC & VĂN HÓA</h2>
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                    
+                    <!-- Bài viết 1: Lịch sử món ăn -->
+                    <div class="card-dark-bg p-6 classic-border rounded-xl hover:shadow-xl transition duration-300">
+                        <img src="https://placehold.co/400x250/3E2723/F5F5DC?text=Mon+An+Cung+Dinh" alt="Món ăn Cung Đình" class="rounded-lg mb-4 w-full">
+                        <h3 class="text-2xl font-royal gold-accent-text mb-2">Lịch Sử Món Ăn Triều Nguyễn</h3>
+                        <p class="text-stone-300 text-sm">Khám phá nguồn gốc và ý nghĩa từng món ăn được dâng lên Vua, Tiên Hoàng và Hoàng Hậu. Từ Bánh Phu Thê đến Nem Công, Chả Phượng.</p>
+                        <a href="#" class="mt-4 inline-block text-yellow-400 hover:text-white transition duration-300">Đọc Thêm →</a>
+                    </div>
+                    
+                    <!-- Bài viết 2: Cổ Phục -->
+                    <div class="card-dark-bg p-6 classic-border rounded-xl hover:shadow-xl transition duration-300">
+                        <img src="https://placehold.co/400x250/3E2723/F5F5DC?text=Co+Phuc+Nhat+Binh" alt="Cổ phục Nhật Bình" class="rounded-lg mb-4 w-full">
+                        <h3 class="text-2xl font-royal gold-accent-text mb-2">Nhật Bình & Triều Phục</h3>
+                        <p class="text-stone-300 text-sm">Tìm hiểu về các loại cổ phục cao quý nhất, đặc biệt là áo Nhật Bình (cho Hoàng Hậu, Công Chúa) và Triều Phục (của Quan Lại).</p>
+                        <a href="#" class="mt-4 inline-block text-yellow-400 hover:text-white transition duration-300">Đọc Thêm →</a>
+                    </div>
+                    
+                    <!-- Bài viết 3: Tips Thưởng Thức Hoàng Cung (Đã thay Omakase) -->
+                    <div class="card-dark-bg p-6 classic-border rounded-xl hover:shadow-xl transition duration-300">
+                        <img src="https://placehold.co/400x250/3E2723/F5F5DC?text=Nghi+Thuc+Hoang+Cung" alt="Nghi Thức Hoàng Cung" class="rounded-lg mb-4 w-full">
+                        <h3 class="text-2xl font-royal gold-accent-text mb-2">Nghi Thức Thưởng Thức Set Menu Hoàng Cung</h3>
+                        <p class="text-stone-300 text-sm">Hướng dẫn nghi thức thưởng thức ẩm thực theo phong cách cung đình: từ cách mời rượu đến cách dùng món và giao tiếp với Ngự Quan.</p>
+                        <a href="#" class="mt-4 inline-block text-yellow-400 hover:text-white transition duration-300">Đọc Thêm →</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 5. Đối Tác & Tour Liên Kết (Partners & Linked Tours) -->
+        <section id="doi-tac" class="container mx-auto py-16 px-4">
+            <h2 class="text-4xl font-royal gold-accent-text text-center mb-10 border-b pb-4 gold-accent-border">ĐỐI TÁC & TOUR LIÊN KẾT</h2>
+            <div class="max-w-4xl mx-auto">
+                <div class="grid grid-cols-2 md:grid-cols-4 gap-6 text-center">
+                    <!-- Tour Du Lịch -->
+                    <div class="card-dark-bg p-4 classic-border rounded-lg">
+                        <i data-lucide="map" class="w-8 h-8 mx-auto gold-accent-text mb-2"></i>
+                        <p class="text-stone-200 text-sm font-semibold">Tour Du Lịch Di Sản</p>
+                    </div>
+                    <!-- Khách Sạn -->
+                    <div class="card-dark-bg p-4 classic-border rounded-lg">
+                        <i data-lucide="hotel" class="w-8 h-8 mx-auto gold-accent-text mb-2"></i>
+                        <p class="text-stone-200 text-sm font-semibold">Khách Sạn 5 Sao</p>
+                    </div>
+                    <!-- KOLs/Influencers -->
+                    <div class="card-dark-bg p-4 classic-border rounded-lg">
+                        <i data-lucide="instagram" class="w-8 h-8 mx-auto gold-accent-text mb-2"></i>
+                        <p class="text-stone-200 text-sm font-semibold">KOLs Văn Hóa</p>
+                    </div>
+                    <!-- Sự kiện Văn hóa -->
+                    <div class="card-dark-bg p-4 classic-border rounded-lg">
+                        <i data-lucide="calendar" class="w-8 h-8 mx-auto gold-accent-text mb-2"></i>
+                        <p class="text-stone-200 text-sm font-semibold">Sự Kiện Cung Đình</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 6. Thanh Toán Online (Payment) - Mô phỏng -->
+        <section id="thanh-toan" class="dark-brown-bg py-16 px-4">
+            <div class="container mx-auto">
+                <h2 class="text-4xl font-royal gold-accent-text text-center mb-10 border-b pb-4 gold-accent-border">THANH TOÁN ONLINE TIỆN LỢI</h2>
+                <div class="max-w-xl mx-auto text-center card-dark-bg p-8 classic-border rounded-xl">
+                    <p class="text-lg text-stone-300 mb-6">Quý khách có thể thanh toán trước tiền đặt cọc hoặc thanh toán toàn bộ Set Menu/Trải nghiệm qua các cổng sau:</p>
+                    <div class="flex justify-center space-x-6">
+                        <img src="https://placehold.co/80x40/FFD700/3E2723?text=VNPay" alt="VNPay Logo" class="h-10 rounded">
+                        <img src="https://placehold.co/80x40/FFD700/3E2723?text=MoMo" alt="MoMo Logo" class="h-10 rounded">
+                        <img src="https://placehold.co/80x40/FFD700/3E2723?text=PayPal" alt="PayPal Logo" class="h-10 rounded">
+                    </div>
+                    <p class="text-sm text-stone-400 mt-6">*Hệ thống thanh toán sẽ được tích hợp sau khi hoàn tất đặt bàn và đặt cọc.</p>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="dark-brown-bg border-t gold-accent-border mt-10 p-8 text-center">
+        <p class="text-lg gold-accent-text font-royal mb-2">NGỰ THIỆN - Tinh Hoa Ẩm Thực Việt</p>
+        <!-- Địa chỉ Hà Nội đã được giữ lại -->
+        <p class="text-sm text-stone-400">Địa chỉ: 79 Hàng Trống, Q. Hoàn Kiếm, Hà Nội. | Điện thoại: (84) 123 456 789</p>
+        <p class="text-sm text-stone-400 mt-4">&copy; 2024 Ngự Thiện Restaurant. All rights reserved.</p>
+    </footer>
+
+    <!-- 7. Chatbot "Ngự quan lễ tân" -->
+
+    <!-- Nút mở Chatbot -->
+    <button id="chatbot-button" class="card-dark-bg text-dark-brown-bg p-4 rounded-full classic-border hover:bg-stone-700 transition duration-300">
+        <i data-lucide="message-square-text" class="w-6 h-6 gold-accent-text"></i>
+    </button>
+
+    <!-- Cửa sổ Chatbot -->
+    <div id="chatbot-window" class="card-dark-bg classic-border rounded-xl flex flex-col">
+        <div class="p-3 card-dark-bg rounded-t-xl classic-border flex justify-between items-center">
+            <h4 class="text-lg font-royal gold-accent-text">Ngự Quan Lễ Tân</h4>
+            <button id="close-chatbot" class="gold-accent-text hover:text-white">
+                <i data-lucide="x" class="w-5 h-5"></i>
+            </button>
+        </div>
+        
+        <!-- Khu vực hiển thị tin nhắn -->
+        <div id="chat-messages" class="flex-grow p-4 overflow-y-auto text-sm bg-stone-900">
+            <!-- Tin nhắn khởi đầu -->
+            <div class="flex justify-start mb-2">
+                <div class="dark-brown-bg text-stone-200 p-3 rounded-tr-xl rounded-b-xl max-w-[80%]">
+                    <span class="font-royal gold-accent-text mr-1">Ngự Quan:</span>
+                    Chào mừng Thượng Khách ghé thăm Ngự Thiện. Mời Thượng Khách cho biết điều Ngự Quan có thể hỗ trợ? (Ngự Quan xin phép dùng tiếng Huế ạ!)
+                </div>
+            </div>
+        </div>
+        
+        <!-- Khu vực nhập liệu -->
+        <div class="p-3 dark-brown-bg border-t classic-border">
+            <div class="flex">
+                <input type="text" id="chat-input" placeholder="Xin mời Thượng Khách nhập câu hỏi..." class="w-full p-2 rounded-l-lg dark-brown-bg border-r-0 gold-accent-border text-stone-200 focus:outline-none focus:ring-1 focus:ring-yellow-400">
+                <button id="send-chat" class="card-dark-bg p-2 rounded-r-lg classic-border hover:bg-stone-700 transition duration-300">
+                    <i data-lucide="send" class="w-5 h-5 gold-accent-text"></i>
+                </button>
+            </div>
+        </div>
+    </div>
+
+
+    <script>
+        // Khởi tạo icons Lucide
+        lucide.createIcons();
+
+        // 1. Logic cho Menu Mobile
+        const mobileMenuButton = document.getElementById('mobile-menu-button');
+        const mobileMenu = document.getElementById('mobile-menu');
+
+        mobileMenuButton.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+
+        // 2. Logic cho Chatbot
+        const chatbotButton = document.getElementById('chatbot-button');
+        const chatbotWindow = document.getElementById('chatbot-window');
+        const closeChatbot = document.getElementById('close-chatbot');
+        const chatInput = document.getElementById('chat-input');
+        const sendChatButton = document.getElementById('send-chat');
+        const chatMessages = document.getElementById('chat-messages');
+
+        chatbotButton.addEventListener('click', () => {
+            chatbotWindow.style.display = chatbotWindow.style.display === 'flex' ? 'none' : 'flex';
+        });
+
+        closeChatbot.addEventListener('click', () => {
+            chatbotWindow.style.display = 'none';
+        });
+
+        // Hàm mô phỏng phản hồi của Ngự Quan (Sử dụng tiếng Huế nhẹ nhàng)
+        function simulateChatbotResponse(userMessage) {
+            const lowerMsg = userMessage.toLowerCase();
+            let response = "";
+
+            if (lowerMsg.includes("đặt bàn") || lowerMsg.includes("book")) {
+                response = "Dạ, Ngự Quan xin thưa, Thượng Khách có thể nhấn vào mục 'Đặt Bàn' ở trên để điền đầy đủ thông tin và chọn Set Menu phù hợp. Ngự Thiện xin phép nhắc nhỏ về phí đặt cọc không hoàn lại để đảm bảo chỗ ạ.";
+            } else if (lowerMsg.includes("set menu") || lowerMsg.includes("thực đơn") || lowerMsg.includes("giá")) {
+                response = "Dạ, Ngự Thiện phục vụ hai Set Menu chính là Ngự Thiện (799.000 - 999.000VND) và Yến Tiệc (1.500.000 - 2.000.000VND). Thượng Khách có thể xem chi tiết món ăn theo mùa ở mục 'Ẩm Thực & Văn Hóa' ạ.";
+            } else if (lowerMsg.includes("đại ngự thiện") || lowerMsg.includes("sự kiện")) {
+                response = "Dạ, Sự kiện Đại Ngự Thiện diễn ra mỗi tháng một lần với chương trình nghệ thuật đặc biệt và Set Menu cao cấp (> 2.000.000VND). Mời Thượng Khách theo dõi mục 'Đối Tác' để biết lịch ạ.";
+            } else if (lowerMsg.includes("món ăn") || lowerMsg.includes("food")) {
+                response = "Dạ, Ngự Thiện chuyên về ẩm thực cung đình Huế. Từ nem công chả phượng đến các món ăn cầu kỳ. Thượng Khách muốn hỏi về món cụ thể mô rứa?";
+            } else if (lowerMsg.includes("tiếng huế")) {
+                response = "Dạ, Ngự Quan xin thưa, ngôn từ mô tả tiếng Huế là đặc trưng của kinh thành. Ngự Quan sẽ cố gắng hỗ trợ Thượng Khách bằng giọng điệu nhẹ nhàng và lễ độ nhất ạ.";
+            } else if (lowerMsg.includes("chào") || lowerMsg.includes("hello")) {
+                response = "Dạ, Ngự Quan xin kính chào Thượng Khách. Có chi Ngự Quan giúp đỡ không ạ?";
+            } else {
+                response = "Dạ, Ngự Quan chưa hiểu rõ ý Thượng Khách. Mời Thượng Khách nói rõ thêm ạ.";
+            }
+
+            // Thêm phản hồi của chatbot
+            setTimeout(() => {
+                appendMessage(response, 'chatbot');
+            }, 1000);
+        }
+
+        // Hàm thêm tin nhắn vào cửa sổ chat
+        function appendMessage(message, sender) {
+            const messageDiv = document.createElement('div');
+            messageDiv.classList.add('flex', 'mb-2');
+            
+            if (sender === 'user') {
+                messageDiv.classList.add('justify-end');
+                messageDiv.innerHTML = `
+                    <div class="bg-yellow-600 text-dark-brown-bg p-3 rounded-tl-xl rounded-b-xl max-w-[80%]">
+                        ${message}
+                    </div>
+                `;
+            } else {
+                messageDiv.classList.add('justify-start');
+                messageDiv.innerHTML = `
+                    <div class="dark-brown-bg text-stone-200 p-3 rounded-tr-xl rounded-b-xl max-w-[80%]">
+                        <span class="font-royal gold-accent-text mr-1">Ngự Quan:</span>
+                        ${message}
+                    </div>
+                `;
+            }
+
+            chatMessages.appendChild(messageDiv);
+            // Cuộn xuống tin nhắn mới nhất
+            chatMessages.scrollTop = chatMessages.scrollHeight;
+        }
+
+        // Xử lý gửi tin nhắn
+        function handleSendMessage() {
+            const userMessage = chatInput.value.trim();
+            if (userMessage === "") return;
+
+            // Thêm tin nhắn của người dùng
+            appendMessage(userMessage, 'user');
+            
+            // Xóa nội dung nhập
+            chatInput.value = '';
+
+            // Mô phỏng phản hồi của chatbot
+            simulateChatbotResponse(userMessage);
+        }
+
+        sendChatButton.addEventListener('click', handleSendMessage);
+        chatInput.addEventListener('keypress', (e) => {
+            if (e.key === 'Enter') {
+                handleSendMessage();
+            }
+        });
+
+        // 3. Logic Form đặt bàn (Chỉ mô phỏng)
+        const reservationForm = document.getElementById('reservation-form');
+        reservationForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            // Lấy dữ liệu form
+            const time = document.getElementById('time-slot').value;
+            const guests = document.getElementById('guest-count').value;
+            const exp = document.getElementById('experience').value;
+            
+            const message = document.createElement('div');
+            message.innerHTML = `
+                <div class="mt-6 p-4 rounded-lg bg-yellow-400 text-dark-brown-bg font-semibold classic-border text-center">
+                    Đặt bàn thành công! Ngự Thiện đã ghi nhận yêu cầu: ${guests} khách, lúc ${time.replace('T', ' ')}, trải nghiệm ${exp.toUpperCase()}. Quý khách vui lòng kiểm tra email để tiến hành thanh toán cọc 30-50% giá trị dịch vụ.
+                </div>
+            `;
+            reservationForm.parentNode.insertBefore(message, reservationForm.nextSibling);
+            reservationForm.reset();
+            
+            // Xóa thông báo sau 8 giây (mô phỏng)
+            setTimeout(() => {
+                message.remove();
+            }, 8000);
+        });
+
+    </script>
+</body>
+</html>
